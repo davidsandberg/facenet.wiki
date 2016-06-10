@@ -1,6 +1,3 @@
-Performance optimization
-========================
-
 On this page the results from a performance optimization campaign are described.
 The combination of [FaceScrub](http://vintage.winklerbros.net/facescrub.html) dataset  and the [CASIA-WebFace](http://www.cbsr.ia.ac.cn/english/CASIA-WebFace-Database.html) dataset has been used to train the models.
 The data has been pre-processed as described on the [OpenFace](https://cmusatyalab.github.io/openface/models-and-accuracies/) web page, i.e. using
