@@ -3,7 +3,7 @@ It is assumed that Tensorflow has been installed, the Facenet [repo](https://git
 
 
 ## 3. Hej igen
-[Hej](Running-training#wiki-4.-start-training)
+[Hej](Running-training#4-start-training)
 
 
 ## 3. Hej ännu en gång
