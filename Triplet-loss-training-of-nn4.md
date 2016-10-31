@@ -1,4 +1,3 @@
-# Triplet Loss training of NN4
 This page describes how to train the NN4 model using triplet loss. The performance of the model train in this way is quite limited, mainly due to that
 a) The NN4 model does not really converge. The loss on the training set is relatively large without any regularization and the filters looks very noisy.
 b) The Dlib face landmark detector misses many of the difficult examples, for example images with partial occlusion and faces in profile.

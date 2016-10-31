@@ -1,4 +1,3 @@
-# Classifier training of the Inception-ResNet-v1 model
 This page describes how to train the [Inception-Resnet-v1 model](https://arxiv.org/abs/1602.07261) as a classifier, i.e. not using Triplet Loss as was described in the [Facenet](http://arxiv.org/abs/1503.03832) paper. As noted [here](http://www.robots.ox.ac.uk/~vgg/publications/2015/Parkhi15/parkhi15.pdf), training as a classifier makes training significantly easier and faster.
 The Facenet paper also used the normal (i.e. non-ResNet) version of the Inception architecture. These networks seems to be more difficult to train and does not converge very well when trained on the CASIA/Facescrub datasets. This can for example be seen as a relatively large loss on the training set also when no regularization is used, implying that the model is unable to overfit the data. Using e.g. the Inception-Resnet-v1 solves the convergence problem and results in significantly improved performance on LFW, both looking at the accuracy and the validation rate (VAL@FAR=10^-3).
 
@@ -52,10 +51,7 @@ Training is started by running `facenet_train_classifier.py`. <br>
 
 When training is started subdirectories for training session named after the data/time training was started on the format `yyyymmdd-hhmm` is created in the directories `log_base_dir` and `models_base_dir`. The parameter `data_dir` is used to point out the location of the training dataset. It should be noted that the union of several datasets can be used by separating the paths with a colon. Finally, the descriptor of the inference network is given by the `model_def` parameter. In the example above, `models.inception_resnet_v1` points to the `inception_resnet_v1` module in the package `models`. This module must define a function `inference(images, ...)`, where `images` is a placeholder for the input images (dimensions <?,160,160,3> in the case of Inception-ResNet-v1) and returns a reference to the `embeddings` variable.
 
-   TODO: Fix this!!
-
-
-If the parameter `lfw_dir` is set to point to a the base directory of the LFW dataset the model is evaluated on LFW once every 1000 batches. For information on how to evaluate an existing model on LFW, please refer to the [Validate-on-LFW](Validate-on-lfw.md) page. If no evaluation on LFW is desired during training it is fine to leave the `lfw_dir` parameter empty. However, please note that the LFW dataset that is used here should have been aligned in the same way as the training dataset.  
+If the parameter `lfw_dir` is set to point to a the base directory of the LFW dataset the model is evaluated on LFW once every 1000 batches. For information on how to evaluate an existing model on LFW, please refer to the [Validate-on-LFW](https://github.com/davidsandberg/facenet/wiki/Validate-on-lfw) page. If no evaluation on LFW is desired during training it is fine to leave the `lfw_dir` parameter empty. However, please note that the LFW dataset that is used here should have been aligned in the same way as the training dataset.  
 
 The training will continue until the `max_nrof_epochs` is reached, which in this example is set to 80 epochs. With a Nvidia Pascal Titan X GPU, Tensorflow r0.10, CuDNN 5 and the `inception-resnet-v1` model this takes roughly 8 hours.
 
@@ -74,9 +70,21 @@ Here, the first column is the epoch number and the second column is the learning
 While FaceNet training is running it can be interesting to monitor the learning process. This can be done using [TensorBoard](https://www.tensorflow.org/versions/r0.10/how_tos/summaries_and_tensorboard/index.html#launching-tensorboard). To start TensorBoard, run the command <br>`tensorboard --logdir=~/logs/facenet --port 6006`<br> and then point your web browser to <br>http://localhost:6006/
 
 ## 7. Plotting learning curves
-If evaluation on the LFW dataset is used the training will produce a text file containing the learning curve (accuracy and validation rate per epoch). This text file can be found in the log directory and can be used to easily plot the model performance vs. epoch.
+If evaluation on the LFW dataset is used the training will produce a text file containing the learning curve (accuracy and validation rate per epoch). This text file can be found in the log directory and can be used to easily plot the model performance vs. training step. The matlab script to plot the below learning curves can be found [here](https://github.com/davidsandberg/facenet/blob/master/util/plot_learning_curves.m).
 
 ![alt text](lfw_accuracy_20161031_203301.png "LFW Accuracy")
 
 
 ![alt text](lfw_valrate_20161031_203301.png "LFW Validation rate")
+
+
+For reference, these are the models that are plotted above:
+|Model            |weight decay| center loss  |
+|-----------------|------------|--------------|
+|20161007-041018  | 1e-4       | 0.0          |
+|20161007-171453  | 2e-4       | 0.0          |
+|20161008-033853  | 5e-4       | 0.0          |
+|20161029-124259  | 2e-4       | 1e-5         |
+|20161030-023650  | 2e-4       | 2e-5         |
+|20161030-234243  | 2e-4       | 5e-5         |
+|-----------------|------------|--------------|

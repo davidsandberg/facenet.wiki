@@ -16,11 +16,11 @@ To solve this, other face landmark detectors has been tested. One face landmark 
 [Multi-task CNN](https://kpzhang93.github.io/MTCNN_face_detection_alignment/index.html). A Matlab/Caffe implementation can be found [here](https://github.com/kpzhang93/MTCNN_face_detection_alignment) and this has been used for face alignment with very good results. Experimental code that has been used to align the training datasets can be found [here](https://github.com/davidsandberg/facenet/blob/master/tmp/align_dataset.m). However, work is ongoing to reimplement MTCNN face alignment in Python/Tensorflow. Currently some work still remains on this but the implementation can be found [here](https://github.com/davidsandberg/facenet/tree/master/src/align).
 
 ## Running training
-Currently, the best results are achieved by training the model as a classifier with the addition of [Center loss](http://ydwen.github.io/papers/WenECCV16.pdf). Details on how to train a model as a classifier can be found on the page [Classifier training of Inception-ResNet-v1](Classifier-training-of-inception-resnet-v1.md).
+Currently, the best results are achieved by training the model as a classifier with the addition of [Center loss](http://ydwen.github.io/papers/WenECCV16.pdf). Details on how to train a model as a classifier can be found on the page [Classifier training of Inception-ResNet-v1](https://github.com/davidsandberg/facenet/wiki/Classifier-training-of-inception-resnet-v1).
 
 ## Pre-trained model
 ### Inception-ResNet-v1 model
 Currently, the best performing model is an Inception-Resnet-v1 model trained on a combination of FaceScrub and CASIA-Webface aligned with [MTCNN](https://github.com/davidsandberg/facenet/blob/master/tmp/align_dataset.m). This alignment step requires Matlab and Caffe installed which requires some extra work. This will be easier when the [Python/Tensorflow implementation](https://github.com/davidsandberg/facenet/tree/master/src/align) is fully functional.
 
 ## Performance
-The accuracy on LFW for the model [20161030-023650](https://drive.google.com/file/d/0B5MzpY9kBtDVVlBrcHppdTJQYTQ/view?usp=sharin) is 0.978+-0.008. A description of how to run the test can be found on the page [Validate on LFW](Validate-on-lfw.md).
+The accuracy on LFW for the model [20161030-023650](https://drive.google.com/file/d/0B5MzpY9kBtDVVlBrcHppdTJQYTQ/view?usp=sharin) is 0.978+-0.008. A description of how to run the test can be found on the page [Validate on LFW](https://github.com/davidsandberg/facenet/wiki/Validate-on-lfw).
