@@ -1,7 +1,7 @@
 ## 1. Install dependencies
 In the below description it is assumed that<br>
 a) Tensorflow has been [installed](Running-training#1-install-tensorflow), and<br>
-b) the Facenet [repo](https://github.com/davidsandberg/facenet.git) has been [cloned](Running-training#2-clone-the-facenet-repo)<br>
+b) the Facenet [repo](https://github.com/davidsandberg/facenet.git) has been cloned<br>
 
 ## 2. Download the LFW dataset
 #### 1. Download unaligned images from [here](http://vis-www.cs.umass.edu/lfw/lfw.tgz)
