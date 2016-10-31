@@ -76,15 +76,3 @@ If evaluation on the LFW dataset is used the training will produce a text file c
 
 
 ![alt text](lfw_valrate_20161031_203301.png "LFW Validation rate")
-
-
-For reference, these are the models that are plotted above:
-|Model            |weight decay| center loss  |
-|-----------------|------------|--------------|
-|20161007-041018  | 1e-4       | 0.0          |
-|20161007-171453  | 2e-4       | 0.0          |
-|20161008-033853  | 5e-4       | 0.0          |
-|20161029-124259  | 2e-4       | 1e-5         |
-|20161030-023650  | 2e-4       | 2e-5         |
-|20161030-234243  | 2e-4       | 5e-5         |
-|-----------------|------------|--------------|
