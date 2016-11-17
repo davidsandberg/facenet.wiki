@@ -23,15 +23,15 @@ The parameter `margin` controls how much wider aligned image should be cropped c
 
 ## 4. Download pre-trained model (optional)
 If you don not have your own trained model that you would like to test and easy way forward is to download a pre-trained model to run the test on.
-One such model can be found [here](https://drive.google.com/file/d/0B5MzpY9kBtDVVlBrcHppdTJQYTQ/view?usp=sharing). Download and extract the model and place in your favorite models directory (in this example we use `~/models/facenet/`). After extracting the archive there should be a new folder `20161030-023650` with the contents<br>
+One such model can be found [here](https://drive.google.com/file/d/0B5MzpY9kBtDVSTgxX25ZQzNTMGc/view?usp=sharing). Download and extract the model and place in your favorite models directory (in this example we use `~/models/facenet/`). After extracting the archive there should be a new folder `20161116-234200` with the contents<br>
 ```
-model-20161030-023650.ckpt-80000
-model-20161030-023650.meta
+model-20161116-234200.ckpt-80000
+model-20161116-234200.meta
 ```
 
 ## 5. Run the test
 The test is ran using `validate_on_lfw`:<br>
-`python validate_on_lfw ~/datasets/lfw/lfw_mtcnnpy_160 ~/models/facenet/20161030-023650`
+`python validate_on_lfw ~/datasets/lfw/lfw_mtcnnpy_160 ~/models/facenet/20161116-234200`
 
 This will <br>
 a) load the model,<br>
@@ -42,10 +42,10 @@ e) plot the Receiver Operating Characteristic (ROC) curve
 
 A typical output from the the test looks like this:
 ```
-Model directory: ~/models/facenet/20161030-023650
-Metagraph file: model-20161030-023650.meta
-Checkpoint file: model-20161030-023650.ckpt-80000
+Model directory: ~/models/facenet/20161116-234200
+Metagraph file: model-20161116-234200.meta
+Checkpoint file: model-20161116-234200.ckpt-80000
 Runnning forward pass on LFW images
-Accuracy: 0.978+-0.008
-Validation rate: 0.92125+-0.01907 @ FAR=0.00099
+Accuracy: 0.980+-0.006
+Validation rate: 0.92097+-0.01703 @ FAR=0.00103
 ```
