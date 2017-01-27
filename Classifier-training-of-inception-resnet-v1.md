@@ -2,17 +2,14 @@ This page describes how to train the [Inception-Resnet-v1 model](https://arxiv.o
 The Facenet paper also used the non-ResNet version of the Inception architecture. These networks seems to be more difficult to train and does not converge very well when trained on the CASIA/Facescrub datasets. This can for example be seen as a relatively large loss on the training set also when no regularization is used, implying that the model is unable to overfit the data. Using e.g. the Inception-Resnet-v1 solves the convergence problem and results in significantly improved performance on LFW, both looking at the accuracy and the validation rate (VAL@FAR=10^-3).
 
 ## 1. Install Tensorflow
-The current version of this FaceNet implementation requires Tensorflow version r0.10. It can be installed using [pip](https://www.tensorflow.org/versions/r0.10/get_started/os_setup.html#pip-installation) or from [sources](https://www.tensorflow.org/versions/r0.10/get_started/os_setup.html#installing-from-sources).<br>
+The current version of this FaceNet implementation requires Tensorflow version r0.12. It can be installed using [pip](https://www.tensorflow.org/get_started/os_setup#pip_installation) or from [sources](https://www.tensorflow.org/get_started/os_setup#installing_from_sources).<br>
 Since training of deep neural networks is extremely computationally intensive it is recommended to use a CUDA enabled GPU. The Tensorflow installation page has a detailed description of how to install CUDA as well.
 
-## 2. Install TF-Slim (optional)
-Running training of the Inception-ResNet models (i.e. inception-resnet-v1 or inception-resnet-v2) requires the [TF-Slim](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/contrib/slim) library to be installed. Installation of this is described [here](https://github.com/tensorflow/models/tree/master/slim#Install). If you do not plan to run any of the Inception-ResNet models this library is not required.
-
-## 3. Clone the FaceNet [repo](https://github.com/davidsandberg/facenet.git)
+## 2. Clone the FaceNet [repo](https://github.com/davidsandberg/facenet.git)
 This is done using the command <br>
 `git clone https://github.com/davidsandberg/facenet.git`
 
-## 4. Prepare training dataset(s)
+## 3. Prepare training dataset(s)
 ### Dataset structure
 It is assumed that the training dataset is arranged as below, i.e. where each class is a sub-directory containing the training examples belonging to that class.
 
@@ -45,17 +42,17 @@ For the experiments that has been performed with the Inception-ResNet-v1 model a
 To speed up the alignment process the above command can be run in multiple processes. Below, the same command is ran using 4 processes. To limit the memory usage of each Tensorflow  session the parameter `gpu_memory_fraction` is set to 0.25, meaning that each session is allowed to use maximum 25% of the total GPU memory. Try to decrease the number of parallel process and increase the fraction of GPU memory for each session if the below command causes the GPU memory to run out of memory.
 `for N in {1..4}; do python align_dataset_mtcnn.py ~/datasets/casia/CASIA-maxpy-clean/  ~/datasets/casia/casia_maxpy_mtcnnpy_182 --image_size 182 --margin 44 --random_order --gpu_memory_fraction 0.25 & done`
 
-## 5. Start classifier training
+## 4. Start classifier training
 Training is started by running `facenet_train_classifier.py`. <br>
-`python facenet_train_classifier.py --logs_base_dir ~/logs/facenet/ --models_base_dir ~/models/facenet/ --data_dir ~/datasets/facescrub/facescrub_mtcnnalign_182_160:~/datasets/casia/casia_maxpy_mtcnnalign_182_160 --image_size 160 --model_def models.inception_resnet_v1 --lfw_dir ~/datasets/lfw/lfw_mtcnnalign_160 --weight_decay 2e-4 --optimizer RMSPROP --learning_rate -1 --max_nrof_epochs 80 --keep_probability 0.8 --random_crop --random_flip --learning_rate_schedule_file ../data/learning_rate_schedule_classifier_long.txt --center_loss_factor 2e-4`
+`facenet_train_classifier.py --logs_base_dir ~/logs/facenet/ --models_base_dir ~/models/facenet/ --data_dir ~/datasets/casia/casia_maxpy_mtcnnalign_182 --image_size 160 --model_def models.inception_resnet_v1 --lfw_dir /home/david/datasets/lfw/lfw_mtcnnalign_160 --optimizer RMSPROP --learning_rate -1 --max_nrof_epochs 80 --keep_probability 0.8 --random_crop --random_flip --learning_rate_schedule_file ../data/learning_rate_schedule_classifier_casia.txt --weight_decay 5e-5 --center_loss_factor 1e-4 --center_loss_alfa 0.9`
 
 When training is started subdirectories for training session named after the data/time training was started on the format `yyyymmdd-hhmm` is created in the directories `log_base_dir` and `models_base_dir`. The parameter `data_dir` is used to point out the location of the training dataset. It should be noted that the union of several datasets can be used by separating the paths with a colon. Finally, the descriptor of the inference network is given by the `model_def` parameter. In the example above, `models.inception_resnet_v1` points to the `inception_resnet_v1` module in the package `models`. This module must define a function `inference(images, ...)`, where `images` is a placeholder for the input images (dimensions <?,160,160,3> in the case of Inception-ResNet-v1) and returns a reference to the `embeddings` variable.
 
 If the parameter `lfw_dir` is set to point to a the base directory of the LFW dataset the model is evaluated on LFW once every 1000 batches. For information on how to evaluate an existing model on LFW, please refer to the [Validate-on-LFW](https://github.com/davidsandberg/facenet/wiki/Validate-on-LFW) page. If no evaluation on LFW is desired during training it is fine to leave the `lfw_dir` parameter empty. However, please note that the LFW dataset that is used here should have been aligned in the same way as the training dataset.  
 
-The training will continue until the `max_nrof_epochs` is reached, which in this example is set to 80 epochs. With a Nvidia Pascal Titan X GPU, Tensorflow r0.10, CuDNN 5 and the `inception-resnet-v1` model this takes roughly 12 hours.
+The training will continue until the `max_nrof_epochs` is reached, which in this example is set to 80 epochs. With a Nvidia Pascal Titan X GPU, Tensorflow r0.12, CuDNN 5 and the `inception-resnet-v1` model this takes roughly 12 hours.
 
-To improve the performance of the final model the learning rate is decreased by a factor 10 when the training starts to converge. This is done through a learning rate schedule defined in a text file pointed to by the parameter `learning_rate_schedule_file` while also setting the parameter `learning_rate` to a negative value. For simplicity the learning rate schedule used in this example [../data/learning_rate_schedule_classifier_long.txt](https://github.com/davidsandberg/facenet/blob/master/data/learning_rate_schedule_classifier_long.txt) is also included in the repo. The schedule looks like this:
+To improve the performance of the final model the learning rate is decreased by a factor 10 when the training starts to converge. This is done through a learning rate schedule defined in a text file pointed to by the parameter `learning_rate_schedule_file` while also setting the parameter `learning_rate` to a negative value. For simplicity the learning rate schedule used in this example [../data/learning_rate_schedule_classifier_casia.txt](https://github.com/davidsandberg/facenet/blob/master/data/learning_rate_schedule_classifier_casia.txt) is also included in the repo. The schedule looks like this:
 ```
 # Learning rate schedule
 # Maps an epoch number to a learning rate
@@ -66,8 +63,8 @@ To improve the performance of the final model the learning rate is decreased by 
 ```
 Here, the first column is the epoch number and the second column is the learning rate, meaning that when the epoch number is in the range 65...76 the learning rate is set to 0.01.
 
-## 6. Running TensorBoard
-While FaceNet training is running it can be interesting to monitor the learning process. This can be done using [TensorBoard](https://www.tensorflow.org/versions/r0.10/how_tos/summaries_and_tensorboard/index.html#launching-tensorboard). To start TensorBoard, run the command <br>`tensorboard --logdir=~/logs/facenet --port 6006`<br> and then point your web browser to <br>http://localhost:6006/
+## 5. Running TensorBoard
+While FaceNet training is running it can be interesting to monitor the learning process. This can be done using [TensorBoard](https://www.tensorflow.org/how_tos/summaries_and_tensorboard/#launching-tensorboard). To start TensorBoard, run the command <br>`tensorboard --logdir=~/logs/facenet --port 6006`<br> and then point your web browser to <br>http://localhost:6006/
 
 ## 7. Plotting learning curves
 If evaluation on the LFW dataset is used the training will produce a text file containing the learning curve (accuracy and validation rate per epoch). This text file can be found in the log directory and can be used to easily plot the model performance vs. training step. The matlab script to plot the below learning curves can be found [here](https://github.com/davidsandberg/facenet/blob/master/util/plot_learning_curves.m).

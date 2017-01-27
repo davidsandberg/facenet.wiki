@@ -10,7 +10,8 @@ In this example the archive is downloaded to `~/Downloads`.
 Assuming you have a directory `~/datasets` for storing datasets
 ```
 cd ~/datasets
-tar xvf ~/Downloads/lfw.tgz
+mkdir -p lfw/raw
+tar xvf ~/Downloads/lfw.tgz -C /lfw/raw --strip-components=1
 ```
 
 ## 3. Align the LFW dataset
