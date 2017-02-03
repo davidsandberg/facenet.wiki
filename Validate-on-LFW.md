@@ -24,15 +24,16 @@ The parameter `margin` controls how much wider aligned image should be cropped c
 
 ## 4. Download pre-trained model (optional)
 If you don not have your own trained model that you would like to test and easy way forward is to download a pre-trained model to run the test on.
-One such model can be found [here](https://drive.google.com/file/d/0B5MzpY9kBtDVSTgxX25ZQzNTMGc/view?usp=sharing). Download and extract the model and place in your favorite models directory (in this example we use `~/models/facenet/`). After extracting the archive there should be a new folder `20161116-234200` with the contents<br>
+One such model can be found [here](https://drive.google.com/file/d/0B5MzpY9kBtDVSGM0RmVET2EwVEk/view?usp=sharing). Download and extract the model and place in your favorite models directory (in this example we use `~/models/facenet/`). After extracting the archive there should be a new folder `20170131-234652` with the contents<br>
 ```
-model-20161116-234200.ckpt-80000
-model-20161116-234200.meta
+model-20170131-234652.ckpt-250000.data-00000-of-00001
+model-20170131-234652.ckpt-250000.index
+model-20170131-234652.meta
 ```
 
 ## 5. Run the test
 The test is ran using `validate_on_lfw`:<br>
-`python validate_on_lfw ~/datasets/lfw/lfw_mtcnnpy_160 ~/models/facenet/20161116-234200`
+`python validate_on_lfw ~/datasets/lfw/lfw_mtcnnpy_160 ~/models/facenet/20170131-234652`
 
 This will <br>
 a) load the model,<br>
@@ -43,10 +44,10 @@ e) plot the Receiver Operating Characteristic (ROC) curve
 
 A typical output from the the test looks like this:
 ```
-Model directory: ~/models/facenet/20161116-234200
-Metagraph file: model-20161116-234200.meta
-Checkpoint file: model-20161116-234200.ckpt-80000
+Model directory: /media/data/DeepLearning/models/facenet/20170131-234652/
+Metagraph file: model-20170131-234652.meta
+Checkpoint file: model-20170131-234652.ckpt-250000
 Runnning forward pass on LFW images
-Accuracy: 0.980+-0.006
-Validation rate: 0.92097+-0.01703 @ FAR=0.00103
+Accuracy: 0.993+-0.004
+Validation rate: 0.97400+-0.01315 @ FAR=0.00100
 ```
