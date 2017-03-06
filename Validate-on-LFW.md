@@ -45,8 +45,7 @@ This will <br>
 a) load the model,<br>
 b) load and parse the text file with the image pairs, <br>
 c) calculate the embeddings for all the images in the test set,<br>
-d) calculate the accuracy and validation rate (@FAR=-10e-3), and <br>
-e) plot the Receiver Operating Characteristic (ROC) curve
+d) calculate the accuracy, validation rate (@FAR=-10e-3), the Area Under Curve (AUC) and the Equal Error Rate (EER) performance measures.
 
 A typical output from the the test looks like this:
 ```
