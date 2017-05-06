@@ -13,7 +13,7 @@ For this experiment we train a classifier using a subset of the LFW images. The 
     * Load a classification model
     * Test the classifier using embeddings from the test part of a dataset
 
-####Training a classifier on the training set part of the dataset is done as:
+#### Training a classifier on the training set part of the dataset is done as:
 `python src/retrain_classifier.py TRAIN /home/david/datasets/lfw/lfw_mtcnnalign_160 /home/david/models/model-20170216-091149.pb ~/models/lfw_classifier.pkl --batch_size 1000 --min_nrof_images_per_class 40 --nrof_train_images_per_class 35 --use_split_dataset`
 
 The output from the training is shown below:
@@ -27,7 +27,7 @@ Training classifier
 Saved classifier model to file "/home/david/models/lfw_classifier.pkl"
 ```
 
-####The trained classifier can later be used for classification using the test set:
+#### The trained classifier can later be used for classification using the test set:
 
 `python src/retrain_classifier.py CLASSIFY ~/datasets/lfw/lfw_mtcnnalign_160 ~/models/model-20170216-091149.pb ~/models/lfw_classifier.pkl --batch_size 1000 --min_nrof_images_per_class 40 --nrof_train_images_per_class 35 --use_split_dataset`
 
@@ -70,7 +70,7 @@ The classes that was used are:
 * Vladimir_Putin
 
 
-####The training of the classifier is done in a similar way as before:
+#### The training of the classifier is done in a similar way as before:
 
 `python src/retrain_classifier.py TRAIN ~/datasets/my_dataset/train/ ~/models/model-20170216-091149.pb ~/models/my_classifier.pkl --batch_size 1000`
 
@@ -107,7 +107,7 @@ This is how the directory containing the test set is organized:
 ...
 ```
 
-####Classification on the test set can be ran using:
+#### Classification on the test set can be ran using:
 
 `python src/retrain_classifier.py CLASSIFY ~/datasets/my_dataset/test/ ~/models/model-20170216-091149.pb ~/models/my_classifier.pkl --batch_size 1000`
 
