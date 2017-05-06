@@ -34,12 +34,12 @@ One such model can be found [here](https://drive.google.com/open?id=0B5MzpY9kBtD
 ```
 model-20170216-091149.ckpt-250000.data-00000-of-00001
 model-20170216-091149.ckpt-250000.index
-model-20170216-091149.met
+model-20170216-091149.meta
 ```
 
 ## 6. Run the test
 The test is ran using `validate_on_lfw`:<br>
-`python src/validate_on_lfw ~/datasets/lfw/lfw_mtcnnpy_160 ~/models/facenet/20170216-091149`
+`python src/validate_on_lfw.py ~/datasets/lfw/lfw_mtcnnpy_160 ~/models/facenet/20170216-091149`
 
 This will <br>
 a) load the model,<br>

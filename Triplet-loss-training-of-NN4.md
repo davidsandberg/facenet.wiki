@@ -48,8 +48,8 @@ The parameter `face_size` gives the size of the bounding box of the face in the 
 The parameter `use_new_alignment` enables an alternative linear transformation to be used for alignment. This algorithm has been supplied by Dante Knowles in [this thread](https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!msg/cmu-openface/aQuYBLcVKAo/ZBC5mLaLAQAJ) and removes some distortions that are produced with the baseline transformation. It is reported to significantly improve performance of the final model.
 
 ## 4. Start training
-Training is started by running `facenet_train.py`. <br>
-`python facenet_train.py --logs_base_dir ~/logs/facenet/ --models_base_dir ~/models/facenet --data_dir ~/datasets/facescrub/facescrub_new_110_96:~/datasets/casia/casia_new_110_96 --model_def models.nn4`
+Training is started by running `train_tripletloss.py`. <br>
+`python train_tripletloss.py --logs_base_dir ~/logs/facenet/ --models_base_dir ~/models/facenet --data_dir ~/datasets/facescrub/facescrub_new_110_96:~/datasets/casia/casia_new_110_96 --model_def models.nn4`
 
 When training is started subdirectories for training session named after the data/time training was started on the format `yyyymmdd-hhmm` is created in the directories `log_base_dir` and `models_base_dir`. The parameter `data_dir` is used to point out the location of the training dataset. It should be noted that the union of several datasets can be used by separating the paths with a colon. Finally, the descriptor of the inference network is given by the `model_def` parameter. In the example above, `models.nn4` points to the `nn4` module in the package `models`. This module must define a function `inference(images, ...)`, where `images` is a placeholder for the input images (dimensions <?,96,96,3>) and returns a reference to the `embeddings` variable.
 
