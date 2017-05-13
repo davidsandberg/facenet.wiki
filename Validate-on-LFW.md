@@ -30,16 +30,17 @@ The parameter `margin` controls how much wider aligned image should be cropped c
 
 ## 5. Download pre-trained model (optional)
 If you don not have your own trained model that you would like to test and easy way forward is to download a pre-trained model to run the test on.
-One such model can be found [here](https://drive.google.com/open?id=0B5MzpY9kBtDVTGZjcWkzT3pldDA). Download and extract the model and place in your favorite models directory (in this example we use `~/models/facenet/`). After extracting the archive there should be a new folder `20170216-091149` with the contents<br>
+One such model can be found [here](https://drive.google.com/file/d/0B5MzpY9kBtDVZ2RpVDYwWmxoSUk). Download and extract the model and place in your favorite models directory (in this example we use `~/models/facenet/`). After extracting the archive there should be a new folder `20170512-110547` with the contents<br>
 ```
-model-20170216-091149.ckpt-250000.data-00000-of-00001
-model-20170216-091149.ckpt-250000.index
-model-20170216-091149.meta
+20170512-110547.pb
+model-20170512-110547.ckpt-250000.data-00000-of-00001
+model-20170512-110547.ckpt-250000.index
+model-20170512-110547.meta
 ```
 
 ## 6. Run the test
 The test is ran using `validate_on_lfw`:<br>
-`python src/validate_on_lfw.py ~/datasets/lfw/lfw_mtcnnpy_160 ~/models/facenet/20170216-091149`
+`python src/validate_on_lfw.py ~/datasets/lfw/lfw_mtcnnpy_160 ~/models/facenet/20170512-110547`
 
 This will <br>
 a) load the model,<br>
@@ -49,12 +50,12 @@ d) calculate the accuracy, validation rate (@FAR=-10e-3), the Area Under Curve (
 
 A typical output from the the test looks like this:
 ```
-Model directory: /media/data/DeepLearning/models/facenet/20170216-091149/
-Metagraph file: model-20170216-091149.meta
-Checkpoint file: model-20170216-091149.ckpt-250000
+Model directory: /home/david/models/20170512-110547
+Metagraph file: model-20170512-110547.meta
+Checkpoint file: model-20170512-110547.ckpt-250000
 Runnning forward pass on LFW images
-Accuracy: 0.993+-0.004
-Validation rate: 0.97533+-0.01352 @ FAR=0.00100
-Area Under Curve (AUC): 0.999
-Equal Error Rate (EER): 0.008
+Accuracy: 0.992+-0.003
+Validation rate: 0.97733+-0.01340 @ FAR=0.00100
+Area Under Curve (AUC): 1.000
+Equal Error Rate (EER): 0.007
 ```
