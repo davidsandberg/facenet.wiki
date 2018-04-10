@@ -12,7 +12,7 @@ Assuming you have a directory `~/datasets` for storing datasets
 ```
 cd ~/datasets
 mkdir -p lfw/raw
-tar xvf ~/Downloads/lfw.tgz -C /lfw/raw --strip-components=1
+tar xvf ~/Downloads/lfw.tgz -C ~/datasets/lfw/raw --strip-components=1
 ```
 
 ## 3. Set the python path
@@ -30,32 +30,41 @@ The parameter `margin` controls how much wider aligned image should be cropped c
 
 ## 5. Download pre-trained model (optional)
 If you don not have your own trained model that you would like to test and easy way forward is to download a pre-trained model to run the test on.
-One such model can be found [here](https://drive.google.com/file/d/0B5MzpY9kBtDVZ2RpVDYwWmxoSUk). Download and extract the model and place in your favorite models directory (in this example we use `~/models/facenet/`). After extracting the archive there should be a new folder `20170512-110547` with the contents<br>
+One such model can be found [here](https://drive.google.com/open?id=1EXPBSXwTaqrSC0OhUdXNmKSh9qJUQ55-). Download and extract the model and place in your favorite models directory (in this example we use `~/models/facenet/`). After extracting the archive there should be a new folder `20180402-114759` with the contents<br>
 ```
-20170512-110547.pb
-model-20170512-110547.ckpt-250000.data-00000-of-00001
-model-20170512-110547.ckpt-250000.index
-model-20170512-110547.meta
+20180402-114759.pb
+model-20180402-114759.ckpt-275.data-00000-of-00001
+model-20180402-114759.ckpt-275.index
+model-20180402-114759.meta
+
 ```
 
 ## 6. Run the test
 The test is ran using `validate_on_lfw`:<br>
-`python src/validate_on_lfw.py ~/datasets/lfw/lfw_mtcnnpy_160 ~/models/facenet/20170512-110547`
+```python src/validate_on_lfw.py \
+~/datasets/lfw/lfw_mtcnnpy_160 \
+~/models/facenet/20180402-114759 \
+ --distance_metric 1 \
+ --use_flipped_images \
+ --subtract_mean \
+ --use_fixed_image_standardization
+```
 
 This will <br>
 a) load the model,<br>
 b) load and parse the text file with the image pairs, <br>
-c) calculate the embeddings for all the images in the test set,<br>
+c) calculate the embeddings for all the images (as well as their horizontally flipped versions) in the test set,<br>
 d) calculate the accuracy, validation rate (@FAR=-10e-3), the Area Under Curve (AUC) and the Equal Error Rate (EER) performance measures.
 
 A typical output from the the test looks like this:
 ```
-Model directory: /home/david/models/20170512-110547
-Metagraph file: model-20170512-110547.meta
-Checkpoint file: model-20170512-110547.ckpt-250000
+Model directory: /home/david/models/20180402-114759/
+Metagraph file: model-20180402-114759.meta
+Checkpoint file: model-20180402-114759.ckpt-275
 Runnning forward pass on LFW images
-Accuracy: 0.992+-0.003
-Validation rate: 0.97733+-0.01340 @ FAR=0.00100
+........................
+Accuracy: 0.99650+-0.00252
+Validation rate: 0.98367+-0.00948 @ FAR=0.00100
 Area Under Curve (AUC): 1.000
-Equal Error Rate (EER): 0.007
+Equal Error Rate (EER): 0.004
 ```
