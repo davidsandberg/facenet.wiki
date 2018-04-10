@@ -12,7 +12,7 @@ Assuming you have a directory `~/datasets` for storing datasets
 ```
 cd ~/datasets
 mkdir -p lfw/raw
-tar xvf ~/Downloads/lfw.tgz -C ~/datasets/lfw/raw --strip-components=1
+tar xvf ~/Downloads/lfw.tgz -C lfw/raw --strip-components=1
 ```
 
 ## 3. Set the python path
@@ -55,10 +55,10 @@ The test is ran using `validate_on_lfw`:<br>
 python src/validate_on_lfw.py \
 ~/datasets/lfw/lfw_mtcnnpy_160 \
 ~/models/facenet/20180402-114759 \
- --distance_metric 1 \
- --use_flipped_images \
- --subtract_mean \
- --use_fixed_image_standardization
+--distance_metric 1 \
+--use_flipped_images \
+--subtract_mean \
+--use_fixed_image_standardization
 ```
 
 This will <br>

@@ -1,6 +1,3 @@
-# Training using the VGGFace2 datasets
-
-
 ## The VGGFace2 dataset
 
 This page describes the training of a model using the [VGGFace2 dataset](https://www.robots.ox.ac.uk/~vgg/data/vgg_face2/) and softmax loss.
