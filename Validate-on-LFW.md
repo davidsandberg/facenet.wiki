@@ -24,7 +24,17 @@ where `[...]` should be replaced with the directory where the cloned facenet rep
 Alignment of the LFW dataset can be done using `align_dataset_mtcnn` in the `align` module.
 
 Alignment of the LFW dataset is done something like this:<br>
-`for N in {1..4}; do python src/align/align_dataset_mtcnn.py ~/datasets/lfw/raw  ~/datasets/lfw/lfw_mtcnnpy_160 --image_size 160 --margin 32 --random_order --gpu_memory_fraction 0.25 & done`
+```
+for N in {1..4}; do \
+python src/align/align_dataset_mtcnn.py \
+~/datasets/lfw/raw \
+~/datasets/lfw/lfw_mtcnnpy_160 \
+--image_size 160 \
+--margin 32 \
+--random_order \
+--gpu_memory_fraction 0.25 \
+& done
+```
 
 The parameter `margin` controls how much wider aligned image should be cropped compared to the bounding box given by the face detector. 32 pixels with an image size of 160 pixels corresponds to a margin of 44 pixels with an image size of 182, which is the image size that has been used for training of the model below.
 
@@ -41,7 +51,8 @@ model-20180402-114759.meta
 
 ## 6. Run the test
 The test is ran using `validate_on_lfw`:<br>
-```python src/validate_on_lfw.py \
+```
+python src/validate_on_lfw.py \
 ~/datasets/lfw/lfw_mtcnnpy_160 \
 ~/models/facenet/20180402-114759 \
  --distance_metric 1 \
